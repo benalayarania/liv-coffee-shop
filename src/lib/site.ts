@@ -5,8 +5,8 @@
  * Opening month: specialtycoffee.paris only.
  * Legal name: French company register (SIREN 931926588).
  */
-/** Static, unofficial preview (GitHub Pages): see scripts/demo.mjs. */
-export const isDemo = process.env.NEXT_PUBLIC_DEMO === '1'
+/** Static export (GitHub Pages), without a server: see scripts/static.mjs. */
+export const isStatic = process.env.NEXT_PUBLIC_STATIC === '1'
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 export const site = {

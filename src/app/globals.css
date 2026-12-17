@@ -68,7 +68,6 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Header */
 .site { position: relative; }
-.demo { background: var(--color-walnut); color: #fff; text-align: center; font-size: 15px; line-height: 1.4; padding: 9px 18px; }
 .top { position: absolute; inset: 0 0 auto; z-index: 40; }
 .top-row { display: flex; align-items: center; justify-content: space-between; min-height: 84px; }
 .brand { font: 400 40px/1 var(--f-display), serif; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }

@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 
-const demo = process.env.NEXT_PUBLIC_DEMO === '1'
+const isStatic = process.env.NEXT_PUBLIC_STATIC === '1'
 const dev = process.env.NODE_ENV === 'development'
 const csp = [
   "default-src 'self'",
@@ -19,9 +19,9 @@ const csp = [
 const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: __dirname },
-  images: { formats: ['image/avif', 'image/webp'], unoptimized: demo },
-  // The demo is plain files on GitHub Pages: no server, so no custom headers either.
-  ...(demo ? { output: 'export' as const, basePath: process.env.NEXT_PUBLIC_BASE_PATH, trailingSlash: true } : { headers }),
+  images: { formats: ['image/avif', 'image/webp'], unoptimized: isStatic },
+  // The static export is plain files on GitHub Pages: no server, so no custom headers either.
+  ...(isStatic ? { output: 'export' as const, basePath: process.env.NEXT_PUBLIC_BASE_PATH, trailingSlash: true } : { headers }),
 }
 
 async function headers() {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getDict, type Dict } from './i18n'
 import { isLocale, locales, type Locale } from './locales'
-import { isDemo, site } from './site'
+import { site } from './site'
 
 export type PageParams = { params: Promise<{ lang: string }> }
 
@@ -16,7 +16,7 @@ export const pageMeta = (key: keyof Dict['meta'], path: string) =>
   async function generateMetadata({ params }: PageParams): Promise<Metadata> {
     const { lang, t } = await resolve(params)
     const { title, desc } = t.meta[key]
-    const full = `${isDemo ? 'Demo: ' : ''}${key === 'home' ? title : `${title} | ${site.name}`}`
+    const full = key === 'home' ? title : `${title} | ${site.name}`
     return {
       title: { absolute: full },
       description: desc,

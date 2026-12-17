@@ -1,7 +1,6 @@
 import type { Locale } from './locales'
 
 const fr = {
-  demo: 'Démo non officielle : proposition de site, réalisée sans lien avec LIV Coffee Shop.',
   meta: {
     home: { title: 'LIV Coffee Shop, café de spécialité à Bastille, Paris 4e', desc: 'Café de spécialité, matchas et lattes signature au 44 boulevard Henri IV, Paris 4e. Carte avec prix, horaires et itinéraire.' },
     menu: { title: 'La carte', desc: 'La carte complète de LIV Coffee Shop : cafés, matchas, boissons signature et pâtisseries, avec les prix.' },
@@ -63,7 +62,6 @@ const fr = {
 export type Dict = typeof fr
 
 const en: Dict = {
-  demo: 'Unofficial demo: a website proposal, not affiliated with LIV Coffee Shop.',
   meta: {
     home: { title: 'LIV Coffee Shop, speciality coffee near Bastille, Paris', desc: 'Speciality coffee, matcha and signature lattes at 44 boulevard Henri IV, Paris 4e. Menu with prices, opening hours and directions.' },
     menu: { title: 'Menu', desc: 'The full LIV Coffee Shop menu: coffee, matcha, signature drinks and pastries, with prices.' },
@@ -124,7 +122,6 @@ const en: Dict = {
 }
 
 const ar: Dict = {
-  demo: 'عرض تجريبي غير رسمي: مقترح لموقع إلكتروني، لا صلة له بمقهى LIV Coffee Shop.',
   meta: {
     home: { title: 'LIV Coffee Shop، قهوة مختصة قرب الباستيل في باريس', desc: 'قهوة مختصة وماتشا ومشروبات خاصة في 44 شارع هنري الرابع، باريس. القائمة مع الأسعار ومواعيد العمل والاتجاهات.' },
     menu: { title: 'القائمة', desc: 'قائمة LIV Coffee Shop الكاملة: قهوة وماتشا ومشروبات خاصة وحلويات مع الأسعار.' },
