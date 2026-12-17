@@ -1,8 +1,6 @@
 # LIV Coffee Shop website
 
-> **Unofficial proposal.** Not affiliated with or endorsed by LIV Coffee Shop. The name, brand and Instagram posts belong to their owners.
-
-Every push to `main` publishes a static demo on GitHub Pages (`.github/workflows/demo.yml`): labelled as unofficial, hidden from search engines, without the contact form or live Google data. The full site needs a Node.js host such as Vercel.
+Every push to `main` publishes the site on GitHub Pages (`.github/workflows/pages.yml`), without the contact form or live Google data. The full site needs a Node.js host such as Vercel.
 
 Website for LIV Coffee Shop, 44 boulevard Henri IV, 75004 Paris. French, English and Arabic (right to left).
 
@@ -74,7 +72,7 @@ Request limits on the form and API routes are per server instance. For a hard li
 
 ## Before going live
 
-- [ ] The café agrees to the site and to the use of its name and Instagram posts.
+- [x] The café agrees to the site and to the use of its name and Instagram posts.
 - [ ] The owner checks the menu, prices, hours and allergen information.
 - [ ] Legal notice (*mentions légales*) and privacy policy added: required in France, and they need the company's legal details.
 - [ ] Native speaker review of the Arabic.

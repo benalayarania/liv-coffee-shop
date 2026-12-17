@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { contactReady } from '@/lib/env'
 import type { Dict } from '@/lib/i18n'
 import type { Locale } from '@/lib/locales'
-import { formatTime, isDemo, links, site } from '@/lib/site'
+import { formatTime, isStatic, links, site } from '@/lib/site'
 import { Rosette } from './Art'
 import { Reveal } from './Motion'
 import { ContactForm, CopyCoords, Hours, MapFrame } from './Visit'
@@ -67,7 +67,7 @@ export function ContactSection({ t }: { t: Dict['contact'] }) {
           <p className="lead">{t.text}</p>
           <ContactLinks t={t} />
         </Reveal>
-        {!isDemo && <ContactForm t={t} ready={contactReady} />}
+        {!isStatic && <ContactForm t={t} ready={contactReady} />}
       </div>
     </section>
   )
@@ -92,7 +92,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
             {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}><bdi dir="ltr">{site.phone}</bdi></a>}
           </div>
         </div>
-        <p className="legal">{isDemo ? t.demo : <><bdi dir="ltr">© {new Date().getFullYear()} {site.name}.</bdi> {t.footer.rights}</>}</p>
+        <p className="legal"><bdi dir="ltr">© {new Date().getFullYear()} {site.name}.</bdi> {t.footer.rights}</p>
       </div>
     </footer>
   )

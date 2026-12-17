@@ -8,7 +8,7 @@ import { Footer } from '@/components/Sections'
 import { getDict } from '@/lib/i18n'
 import { isLocale, locales } from '@/lib/locales'
 import { localLogo } from '@/lib/photos'
-import { formatTime, isDemo, links, site } from '@/lib/site'
+import { formatTime, links, site } from '@/lib/site'
 import '../globals.css'
 
 const display = Oranienbaum({ weight: '400', subsets: ['latin', 'latin-ext'], variable: '--f-display' })
@@ -20,7 +20,6 @@ export const generateStaticParams = () => locales.map((lang) => ({ lang }))
 export const viewport: Viewport = { themeColor: '#a9bf6e' }
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  ...(isDemo && { robots: { index: false, follow: false } }),
   title: { template: `%s | ${site.name}`, default: site.name },
 }
 
@@ -55,13 +54,12 @@ export default async function Layout({ children, params }: { children: ReactNode
       <body>
         <a className="skip" href="#main">{t.nav.skip}</a>
         <SmoothScroll />
-        {isDemo && <p className="demo">{t.demo}</p>}
         <div className="site">
         <Header lang={lang} t={t.nav} logo={await localLogo()} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer lang={lang} t={t} />
         </div>
-        {!isDemo && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       </body>
     </html>
   )
