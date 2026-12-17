@@ -45,6 +45,7 @@ Put JPG, PNG, WebP or AVIF files in `public/images/` and rebuild. They are resiz
 | `hero`, `interior` | Home story picture, About page, gallery |
 | `drinks` | About page, gallery |
 | `exterior`, `desserts`, `gallery` | Gallery |
+| `instagram-clean` | Photos from the café's Instagram posts: home, About page, gallery. Captions: `gallery.photos` in `i18n.ts` |
 | `menu` | Menu. Name the file after the product id in `menu.ts`, e.g. `ube-latte.jpg` |
 
 As soon as the gallery has one photo, the illustrations there disappear. The file name is used as the caption, so name files clearly. Only add photos you own or may reuse: photos on Google Maps belong to the people who took them. Put the official logo (SVG or PNG, dark on transparent) in `logo` and the header shows it instead of the text name.

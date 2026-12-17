@@ -15,7 +15,7 @@ export type Shot =
 
 function Picture({ shot, t, full }: { shot: Shot; t: T; full?: boolean }) {
   if (shot.kind === 'scene') return <Scene id={shot.id} />
-  if (shot.kind === 'photo') return <Image src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} sizes={full ? '100vw' : '(min-width: 900px) 33vw, 50vw'} />
+  if (shot.kind === 'photo') return <Image src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} sizes={full ? '100vw' : '(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw'} />
   // Google photo links expire and may not be cached, so they bypass the image optimiser.
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={shot.src} width={shot.width} height={shot.height} alt={`${t.photoBy} ${shot.author}`} loading="lazy" referrerPolicy="no-referrer" />

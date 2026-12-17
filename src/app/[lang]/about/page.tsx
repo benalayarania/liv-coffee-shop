@@ -3,23 +3,26 @@ import Link from 'next/link'
 import { Scene, type SceneId } from '@/components/Art'
 import { Parallax, Reveal } from '@/components/Motion'
 import { pageMeta, resolve, type PageParams } from '@/lib/page'
-import { localPhotos } from '@/lib/photos'
+import { instagramPhotos, localPhotos, type PostId } from '@/lib/photos'
 
 export const generateMetadata = pageMeta('about', '/about')
 
 export default async function About({ params }: PageParams) {
   const { lang, t } = await resolve(params)
   const photos = await localPhotos(['interior', 'drinks'])
-  const pics: { scene: SceneId; folder: string; n: number }[] = [
-    { scene: 'ceiling', folder: 'interior', n: 0 },
-    { scene: 'tray', folder: 'drinks', n: 0 },
-    { scene: 'window', folder: 'interior', n: 1 },
+  const posts = await instagramPhotos(t)
+  const emblem = posts.find((p) => p.name === 'emblem')
+  const pics: { scene: SceneId; folder: string; n: number; post: PostId }[] = [
+    { scene: 'ceiling', folder: 'interior', n: 0, post: 'photo-02' },
+    { scene: 'tray', folder: 'drinks', n: 0, post: 'photo-04' },
+    { scene: 'window', folder: 'interior', n: 1, post: 'photo-05' },
   ]
-  const pic = ({ scene, folder, n }: (typeof pics)[number]) => {
-    const p = photos.filter((x) => x.folder === folder)[n]
+  const pic = ({ scene, folder, n, post }: (typeof pics)[number]) => {
+    const own = photos.filter((x) => x.folder === folder)[n]
+    const p = own ? { ...own, alt: t.gallery.scenes[scene] } : posts.find((x) => x.name === post)
     return (
       <figure>
-        <Parallax>{p ? <Image src={p.src} width={p.width} height={p.height} alt={t.gallery.scenes[scene]} sizes="(min-width: 900px) 60vw, 100vw" /> : <Scene id={scene} />}</Parallax>
+        <Parallax still={!!p}>{p ? <Image src={p.src} width={p.width} height={p.height} alt={p.alt} sizes="(min-width: 900px) 560px, 100vw" /> : <Scene id={scene} />}</Parallax>
         {!p && <figcaption>{t.gallery.illustration} · {t.gallery.scenes[scene]}</figcaption>}
       </figure>
     )
@@ -40,7 +43,7 @@ export default async function About({ params }: PageParams) {
           <Reveal className="good" stagger>{t.story.facts.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</Reveal>
         </div>
       </section>
-      <section className="about-row last"><div className="wrap">{pic(pics[2])}<Reveal><h2 className="title">{t.story.originTitle}</h2><p>{t.story.origin}</p><p>{t.story.crane}</p><Link className="btn" href={`/${lang}/visit`}>{t.hero.map}</Link></Reveal></div></section>
+      <section className="about-row last"><div className="wrap">{pic(pics[2])}<Reveal>{emblem && <Image className="emblem" src={emblem.src} width={emblem.width} height={emblem.height} alt={emblem.alt} sizes="120px" />}<h2 className="title">{t.story.originTitle}</h2><p>{t.story.origin}</p><p>{t.story.crane}</p><Link className="btn" href={`/${lang}/visit`}>{t.hero.map}</Link></Reveal></div></section>
     </>
   )
 }

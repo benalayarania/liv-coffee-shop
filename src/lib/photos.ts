@@ -2,16 +2,17 @@ import 'server-only'
 import { readdir } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
+import type { Dict } from './i18n'
 import { basePath } from './site'
 
 export type LocalPhoto = { src: string; width: number; height: number; folder: string; name: string }
-const folders = ['hero', 'interior', 'exterior', 'drinks', 'desserts', 'gallery', 'menu'] as const
+const folders = ['hero', 'interior', 'exterior', 'drinks', 'desserts', 'gallery', 'menu', 'instagram-clean'] as const
 
 /** Reads the owner's photos from public/images at build time. Drop files in and rebuild. */
 export async function localPhotos(only?: (typeof folders)[number][]): Promise<LocalPhoto[]> {
   const root = path.join(process.cwd(), 'public', 'images')
   const out: LocalPhoto[] = []
-  for (const folder of only ?? folders.filter((f) => f !== 'menu')) {
+  for (const folder of only ?? folders.filter((f) => f !== 'menu' && f !== 'instagram-clean')) {
     const files = (await readdir(path.join(root, folder)).catch(() => [] as string[]))
       .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f))
       .sort()
@@ -28,6 +29,13 @@ export async function localPhotos(only?: (typeof folders)[number][]): Promise<Lo
     }
   }
   return out
+}
+
+export type PostId = keyof Dict['gallery']['photos']
+/** Photos taken from the café's Instagram posts, with their captions. Files: public/images/instagram-clean. */
+export async function instagramPhotos(t: Dict): Promise<(LocalPhoto & { name: PostId; alt: string })[]> {
+  const captions = t.gallery.photos
+  return (await localPhotos(['instagram-clean'])).flatMap((p) => (p.name in captions ? [{ ...p, name: p.name as PostId, alt: captions[p.name as PostId] }] : []))
 }
 
 export type Logo = { src: string; width: number; height: number }

@@ -6,7 +6,7 @@ const fr = {
     home: { title: 'LIV Coffee Shop, café de spécialité à Bastille, Paris 4e', desc: 'Café de spécialité, matchas et lattes signature au 44 boulevard Henri IV, Paris 4e. Carte avec prix, horaires et itinéraire.' },
     menu: { title: 'La carte', desc: 'La carte complète de LIV Coffee Shop : cafés, matchas, boissons signature et pâtisseries, avec les prix.' },
     about: { title: 'Notre histoire', desc: 'LIV, pour la joie de vivre : le lieu, les tasses et l’esprit du coffee shop du boulevard Henri IV.' },
-    gallery: { title: 'Galerie', desc: 'LIV Coffee Shop en images : la façade, le comptoir, les tasses et les croissants.' },
+    gallery: { title: 'Galerie', desc: 'LIV Coffee Shop en images : la salle, les tasses, le matcha et la Golden Cup 2027.' },
     visit: { title: 'Venir chez LIV', desc: 'Adresse, horaires, itinéraire et contact de LIV Coffee Shop, 44 boulevard Henri IV, 75004 Paris.' },
   },
   nav: { home: 'Accueil', menu: 'La carte', about: 'Notre histoire', gallery: 'Galerie', visit: 'Venir', open: 'Ouvrir le menu', close: 'Fermer le menu', language: 'Langue', skip: 'Aller au contenu', main: 'Navigation principale' },
@@ -37,6 +37,7 @@ const fr = {
   gallery: {
     title: 'LIV en images', text: 'Les vraies photos viennent du compte Instagram de la maison.', all: 'Voir la galerie', load: 'Afficher les photos Instagram', consent: 'En les affichant, vous chargez du contenu d’Instagram, qui peut déposer des cookies.', onInstagram: 'Ouvrir sur Instagram', onMaps: 'Voir toutes les photos sur Google Maps', illustration: 'Illustration', drawn: 'Le lieu, dessiné', drawnText: 'Illustrations inspirées de la salle, en attendant les photos de la maison.', google: 'Photos Google Maps', loadGoogle: 'Afficher les photos Google', photoBy: 'Photo :', error: 'Les photos n’ont pas pu être chargées.', close: 'Fermer', prev: 'Image précédente', next: 'Image suivante', enlarge: 'Agrandir', own: 'Photos de la maison',
     posts: { storefront: 'La façade, boulevard Henri IV', cupping: 'Une dégustation au comptoir', croissants: 'Les croissants à la sortie du four', window: 'La banquette près de la fenêtre', reading: 'Un café et un livre', goldencup: 'La plaque Golden Cup 2027' },
+    photos: { 'photo-01': 'Entre amis autour d’un latte', 'photo-02': 'Une pause près de la fenêtre', 'photo-03': 'Café filtre, servi sur plateau', 'photo-04': 'Latte matcha et cake au matcha', 'photo-05': 'L’enseigne, sur le trottoir', 'photo-06': 'Un latte glacé en préparation', 'photo-07': 'La plaque Golden Cup 2027', 'photo-08': 'La remise du Golden Cup 2027', emblem: 'L’emblème de LIV, une grue' },
     scenes: { ceiling: 'Le plafond de rosaces', bar: 'Le comptoir en pierre', tray: 'Trois lattes sur leur plateau', window: 'La table près des voilages' },
   },
   reviews: {
@@ -67,7 +68,7 @@ const en: Dict = {
     home: { title: 'LIV Coffee Shop, speciality coffee near Bastille, Paris', desc: 'Speciality coffee, matcha and signature lattes at 44 boulevard Henri IV, Paris 4e. Menu with prices, opening hours and directions.' },
     menu: { title: 'Menu', desc: 'The full LIV Coffee Shop menu: coffee, matcha, signature drinks and pastries, with prices.' },
     about: { title: 'Our story', desc: 'LIV, for the joy of living: the room, the cups and the spirit of the coffee shop on boulevard Henri IV.' },
-    gallery: { title: 'Gallery', desc: 'LIV Coffee Shop in pictures: the storefront, the counter, the cups and the croissants.' },
+    gallery: { title: 'Gallery', desc: 'LIV Coffee Shop in pictures: the room, the cups, the matcha and the Golden Cup 2027.' },
     visit: { title: 'Visit LIV', desc: 'Address, opening hours, directions and contact for LIV Coffee Shop, 44 boulevard Henri IV, 75004 Paris.' },
   },
   nav: { home: 'Home', menu: 'Menu', about: 'Our story', gallery: 'Gallery', visit: 'Visit', open: 'Open menu', close: 'Close menu', language: 'Language', skip: 'Skip to content', main: 'Main navigation' },
@@ -98,6 +99,7 @@ const en: Dict = {
   gallery: {
     title: 'LIV in pictures', text: 'The real photos come from the house’s own Instagram account.', all: 'See the gallery', load: 'Show the Instagram photos', consent: 'Showing them loads content from Instagram, which may set cookies.', onInstagram: 'Open on Instagram', onMaps: 'See all photos on Google Maps', illustration: 'Illustration', drawn: 'The place, drawn', drawnText: 'Illustrations based on the room, until the house adds its own photos.', google: 'Google Maps photos', loadGoogle: 'Show the Google photos', photoBy: 'Photo:', error: 'The photos could not be loaded.', close: 'Close', prev: 'Previous image', next: 'Next image', enlarge: 'Enlarge', own: 'Photos from the house',
     posts: { storefront: 'The storefront on boulevard Henri IV', cupping: 'A tasting at the counter', croissants: 'Croissants fresh from the oven', window: 'The bench by the window', reading: 'A coffee and a book', goldencup: 'The Golden Cup 2027 plaque' },
+    photos: { 'photo-01': 'Friends around a latte', 'photo-02': 'A pause by the window', 'photo-03': 'Filter coffee, served on a tray', 'photo-04': 'Matcha latte and matcha cake', 'photo-05': 'The sign on the pavement', 'photo-06': 'An iced latte in the making', 'photo-07': 'The Golden Cup 2027 plaque', 'photo-08': 'Receiving the Golden Cup 2027', emblem: 'The LIV emblem, a crane' },
     scenes: { ceiling: 'The rosette ceiling', bar: 'The stone counter', tray: 'Three lattes on their tray', window: 'The table by the curtains' },
   },
   reviews: {
@@ -127,7 +129,7 @@ const ar: Dict = {
     home: { title: 'LIV Coffee Shop، قهوة مختصة قرب الباستيل في باريس', desc: 'قهوة مختصة وماتشا ومشروبات خاصة في 44 شارع هنري الرابع، باريس. القائمة مع الأسعار ومواعيد العمل والاتجاهات.' },
     menu: { title: 'القائمة', desc: 'قائمة LIV Coffee Shop الكاملة: قهوة وماتشا ومشروبات خاصة وحلويات مع الأسعار.' },
     about: { title: 'قصتنا', desc: 'LIV، من أجل بهجة الحياة: المكان والأكواب وروح المقهى في شارع هنري الرابع.' },
-    gallery: { title: 'الصور', desc: 'LIV Coffee Shop بالصور: الواجهة والكاونتر والأكواب والكرواسون.' },
+    gallery: { title: 'الصور', desc: 'LIV Coffee Shop بالصور: القاعة والأكواب والماتشا وجائزة Golden Cup 2027.' },
     visit: { title: 'زورونا', desc: 'العنوان ومواعيد العمل والاتجاهات والتواصل مع LIV Coffee Shop في باريس.' },
   },
   nav: { home: 'الرئيسية', menu: 'القائمة', about: 'قصتنا', gallery: 'الصور', visit: 'زورونا', open: 'فتح القائمة', close: 'إغلاق القائمة', language: 'اللغة', skip: 'انتقل إلى المحتوى', main: 'التنقل الرئيسي' },
@@ -158,6 +160,7 @@ const ar: Dict = {
   gallery: {
     title: 'LIV بالصور', text: 'الصور الحقيقية من حساب المقهى الرسمي على إنستغرام.', all: 'عرض الصور', load: 'عرض صور إنستغرام', consent: 'عند عرضها يُحمَّل محتوى من إنستغرام الذي قد يستخدم ملفات تعريف الارتباط.', onInstagram: 'فتح في إنستغرام', onMaps: 'كل الصور على خرائط Google', illustration: 'رسم توضيحي', drawn: 'المكان مرسومًا', drawnText: 'رسوم مستوحاة من القاعة إلى أن يضيف المقهى صوره.', google: 'صور خرائط Google', loadGoogle: 'عرض صور Google', photoBy: 'تصوير:', error: 'تعذّر تحميل الصور.', close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية', enlarge: 'تكبير', own: 'صور المقهى',
     posts: { storefront: 'الواجهة في شارع هنري الرابع', cupping: 'جلسة تذوّق على الكاونتر', croissants: 'كرواسون طازج من الفرن', window: 'المقعد بجانب النافذة', reading: 'قهوة وكتاب', goldencup: 'لوحة Golden Cup 2027' },
+    photos: { 'photo-01': 'أصدقاء حول كوب لاتيه', 'photo-02': 'استراحة بجانب النافذة', 'photo-03': 'قهوة مفلترة تُقدَّم على صينية', 'photo-04': 'لاتيه ماتشا وكيك ماتشا', 'photo-05': 'لافتة المقهى على الرصيف', 'photo-06': 'تحضير لاتيه مثلّج', 'photo-07': 'لوحة Golden Cup 2027', 'photo-08': 'تسلّم جائزة Golden Cup 2027', emblem: 'شعار LIV: طائر الكركي' },
     scenes: { ceiling: 'سقف الزخارف الجصية', bar: 'الكاونتر الحجري', tray: 'ثلاثة أكواب لاتيه على صينيتها', window: 'الطاولة بجانب الستائر' },
   },
   reviews: {

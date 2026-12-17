@@ -57,19 +57,19 @@ export function Reveal({ children, className, stagger }: { children: ReactNode; 
   return <div ref={ref} className={className}>{children}</div>
 }
 
-/** Picture that opens from a mask and drifts slowly while scrolling. */
-export function Parallax({ children, className }: { children: ReactNode; className?: string }) {
+/** Picture that opens from a mask and drifts slowly while scrolling. `still` skips the drift, which zooms in and would crop a photo. */
+export function Parallax({ children, className, still }: { children: ReactNode; className?: string; still?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current!
     const mm = gsap.matchMedia()
     mm.add(motionOk, () => {
-      gsap.fromTo(el.firstElementChild, { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: { trigger: el, scrub: true } })
+      if (!still) gsap.fromTo(el.firstElementChild, { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: { trigger: el, scrub: true } })
       if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
         gsap.from(el, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.2, ease: 'power4.out', clearProps: 'clipPath', scrollTrigger: { trigger: el.parentElement!, start: 'top 75%', once: true } })
       }
     })
     return () => mm.revert()
-  }, [])
+  }, [still])
   return <div ref={ref} className={`parallax ${className ?? ''}`}><div>{children}</div></div>
 }
